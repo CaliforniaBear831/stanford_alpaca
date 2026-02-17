@@ -1,0 +1,44 @@
+# Fulfillment Bot – example configuration
+# Copy to config.yaml and fill in your credentials.
+# Values here can also be overridden via environment variables (see config.py).
+
+amazon:
+  # Amazon Selling Partner API credentials
+  # https://developer-docs.amazon.com/sp-api/docs/registering-your-application
+  refresh_token: "your-sp-api-refresh-token"
+  lwa_app_id: "your-lwa-app-id"
+  lwa_client_secret: "your-lwa-client-secret"
+  aws_access_key: "your-aws-access-key-id"
+  aws_secret_key: "your-aws-secret-access-key"
+  role_arn: "arn:aws:iam::123456789012:role/your-sp-api-role"
+
+  # Marketplace to analyse (default: US)
+  # US=ATVPDKIKX0DER  CA=A2EUQ1WTGCTBG2  UK=A1F83G8C2ARO7P  DE=A1PA6795UKMFR9
+  marketplace_id: "ATVPDKIKX0DER"
+  region: "us-east-1"
+
+  # Trend thresholds
+  trending_velocity_threshold: 5.0   # units/day to be "trending"
+  min_history_days: 30               # days of history to analyse
+  recent_window_days: 7              # short window for velocity comparison
+  reorder_days_of_supply: 14         # reorder when stock < 14 days
+
+alibaba:
+  # Alibaba Open Platform credentials
+  # https://openapi.alibaba.com/
+  app_key: "your-alibaba-app-key"
+  app_secret: "your-alibaba-app-secret"
+  access_token: "your-alibaba-access-token"
+
+  # SAFETY: keep dry_run: true until you are ready to submit real orders
+  dry_run: true
+
+  currency: "USD"
+  max_cost_ratio: 0.35   # max spend as a fraction of Amazon selling price
+  max_moq: 500           # skip suppliers with MOQ above this
+
+# How many top-trending products to source per run
+top_n_products: 10
+
+log_level: "INFO"
+log_file: "fulfillment_bot.log"
